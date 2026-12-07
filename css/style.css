@@ -1,0 +1,381 @@
+/* ТиБ — портфолио команды.
+   Все размеры — через --u: 1px макета. Десктоп 1440 → 100vw/1440, мобилка 375 → 100vw/375.
+   Фиксированных px нет: сайт масштабируется пропорционально ширине экрана. */
+
+@font-face {
+  font-family: 'TT Firs Neue';
+  src: url('../fonts/TTFirsNeue-Medium.woff2') format('woff2');
+  font-weight: 500;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Firs Neue';
+  src: url('../fonts/TTFirsNeue-DemiBold.woff2') format('woff2');
+  font-weight: 600;
+  font-display: swap;
+}
+@font-face {
+  font-family: 'TT Firs Neue';
+  src: url('../fonts/TTFirsNeue-Bold.woff2') format('woff2');
+  font-weight: 700;
+  font-display: swap;
+}
+
+:root {
+  --u: calc(100vw / 1440);
+  --red: #FF0044;
+  --grey: #A9A9A7;
+  --lw: calc(var(--u) * 2);       /* толщина линий разлиновки */
+  --radius: calc(var(--u) * 33);  /* скругление фото */
+  --ease: cubic-bezier(.2, .7, .2, 1);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: #fff;
+  color: #000;
+  font-family: 'TT Firs Neue', 'Helvetica Neue', Arial, sans-serif;
+  font-weight: 500;
+  line-height: 1.197;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+h1, h2, h3, p, figure { margin: 0; }
+img { display: block; max-width: 100%; }
+
+/* ---------- Разлиновка ---------- */
+
+.page { position: relative; overflow: hidden; }
+
+/* вертикальные пары линий по краям на всю высоту страницы */
+.page::before,
+.page::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--u) * 27);
+  border-left: var(--lw) solid var(--red);
+  border-right: var(--lw) solid var(--red);
+  pointer-events: none;
+  z-index: 2;
+}
+.page::before { left: calc(var(--u) * 53); }
+.page::after  { left: calc(var(--u) * 1362); }
+
+/* горизонтальная пара линий-разделитель между секциями */
+.rule {
+  height: calc(var(--u) * 27);
+  border-top: var(--lw) solid var(--red);
+  border-bottom: var(--lw) solid var(--red);
+  margin-top: calc(var(--u) * 27);
+}
+.rule--team   { margin-top: calc(var(--u) * 18); }
+.rule--works,
+.rule--member { margin-top: calc(var(--u) * 38); }
+.page__end { height: calc(var(--u) * 34); }
+
+/* ---------- Первый экран ---------- */
+
+.hero {
+  position: relative;
+  height: calc(var(--u) * 1024);
+  background: var(--red);
+  color: #fff;
+}
+.hero__logo {
+  position: absolute;
+  left: calc(var(--u) * 644);
+  top: calc(var(--u) * 424);
+  width: calc(var(--u) * 151.335);
+  z-index: 3;
+}
+.hero__logo img { width: 100%; height: auto; }
+.hero__side {
+  position: absolute;
+  top: calc(var(--u) * 508);
+  font-size: calc(var(--u) * 16);
+  white-space: nowrap;
+}
+.hero__side--left  { left: calc(var(--u) * 240); }
+.hero__side--right { left: calc(var(--u) * 969); }
+/* ---------- Команда ---------- */
+
+.team {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: calc(var(--u) * 33.67);
+  align-items: start;
+  width: calc(var(--u) * 1217);
+  margin-left: calc(var(--u) * 112);
+  padding-top: calc(var(--u) * 30);
+}
+/* --ph / --ih — высоты верхней (фото) и нижней (имя) «таблеток» в px макета при ширине 279 */
+.teamCard__photo {
+  width: 100%;
+  aspect-ratio: 279 / var(--ph);
+  object-fit: cover;
+  border-radius: calc(var(--u) * 505);
+}
+.teamCard__info {
+  aspect-ratio: 279 / var(--ih);
+  /* имя в макете на 480px ниже верха карточки */
+  padding-top: calc((480 - var(--ph)) / 279 * 100%);
+  border: var(--lw) solid var(--red);
+  border-radius: calc(var(--u) * 505);
+  background: var(--red);
+  color: #fff;
+  text-align: center;
+}
+.teamCard--light .teamCard__info { background: #fff; color: var(--red); }
+.teamCard__name {
+  font-weight: 700;
+  font-size: calc(var(--u) * 32);
+  line-height: 1.197;
+}
+.teamCard__role {
+  margin-top: calc(var(--u) * 23);
+  font-size: calc(var(--u) * 24);
+}
+
+/* ---------- Портфолио команды ---------- */
+
+.works { padding-top: calc(var(--u) * 51); }
+.works__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  height: calc(var(--u) * 92);
+  margin: 0 calc(var(--u) * 114) 0 calc(var(--u) * 111);
+}
+.works__title img { width: calc(var(--u) * 451); height: auto; }
+.works__brands {
+  width: calc(var(--u) * 296);
+  margin-top: calc(var(--u) * 1);
+  font-size: calc(var(--u) * 10.731);
+  text-align: justify;
+}
+
+.gallery {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 25);
+  width: calc(var(--u) * 1218);
+  margin-left: calc(var(--u) * 108);
+}
+.gallery__row--pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  column-gap: calc(var(--u) * 32);
+}
+.gallery__stack {
+  display: flex;
+  flex-direction: column;
+  gap: calc(var(--u) * 32);
+}
+.gallery__wide--short { margin-bottom: calc(var(--u) * 15); }
+
+/* фото со скруглением; картинка внутри, чтобы её можно было приблизить на ховере */
+.shot {
+  position: relative;
+  overflow: hidden;
+  border-radius: var(--radius);
+  aspect-ratio: var(--ar, 280 / 432);
+  transform: translateZ(0); /* Safari: скругление не слетает при трансформации картинки */
+}
+.shot img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ---------- Участник ---------- */
+
+.member {
+  width: calc(var(--u) * 1218);
+  margin-left: calc(var(--u) * 111);
+}
+.member__head {
+  display: flex;
+  align-items: flex-end;
+  gap: calc(var(--u) * 33);
+  padding-top: calc(var(--u) * 40);
+}
+.member__avatar {
+  flex: none;
+  width: calc(var(--u) * 280);
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+}
+.member__title {
+  display: flex;
+  flex-direction: column;
+  font-weight: 600;
+  line-height: 1.37;
+  margin-bottom: calc(var(--u) * -3);
+}
+.member__name {
+  display: flex;
+  align-items: center;
+  gap: calc(var(--u) * 14);
+  font-size: calc(var(--u) * 64);
+}
+.member__badge {
+  width: calc(var(--u) * 47);
+  height: calc(var(--u) * 54);
+}
+.member__role {
+  font-weight: 500;
+  font-size: calc(var(--u) * 48);
+  color: var(--grey);
+}
+.member__main { margin-top: calc(var(--u) * 89); }
+/* у Матвея работа вылезает за рамку: картинка выше на 43px и без обрезки */
+.member__main--pop {
+  aspect-ratio: var(--ar);
+  margin-top: calc(var(--u) * 39);
+}
+.member__main--pop img { width: 100%; height: auto; }
+.member__tiles {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  column-gap: calc(var(--u) * 32.67);
+  margin-top: calc(var(--u) * 21);
+}
+.member__main--pop + .member__tiles { margin-top: calc(var(--u) * 7); }
+
+/* ---------- Движение ---------- */
+
+/* первый экран: логотип и подписи проявляются при загрузке */
+@keyframes heroLogo {
+  from { opacity: 0; transform: translateY(calc(var(--u) * 24)) rotate(-6deg) scale(.92); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroLeft {
+  from { opacity: 0; transform: translateX(calc(var(--u) * -40)); }
+  to   { opacity: 1; transform: none; }
+}
+@keyframes heroRight {
+  from { opacity: 0; transform: translateX(calc(var(--u) * 40)); }
+  to   { opacity: 1; transform: none; }
+}
+.hero__logo { animation: heroLogo 1.1s var(--ease) .1s both; }
+.hero__side--left  { animation: heroLeft  1s var(--ease) .45s both; }
+.hero__side--right { animation: heroRight 1s var(--ease) .45s both; }
+
+/* появление по скроллу — только если JS включил класс .js */
+html.js [data-reveal] {
+  opacity: 0;
+  transform: translateY(calc(var(--u) * 48));
+  transition: opacity .9s var(--ease), transform .9s var(--ease);
+  transition-delay: var(--delay, 0s);
+}
+html.js [data-reveal].is-in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .shot img { transition: transform .7s var(--ease); }
+  .shot:hover img { transform: scale(1.04); }
+  .teamCard__photo { transition: transform .6s var(--ease); }
+  .teamCard:hover .teamCard__photo { transform: translateY(calc(var(--u) * -10)); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero__logo, .hero__side--left, .hero__side--right { animation: none; }
+  html.js [data-reveal] { opacity: 1; transform: none; transition: none; }
+  .shot img, .teamCard__photo { transition: none; }
+}
+
+/* ---------- Мобилка (макет 375) ---------- */
+
+@media (max-width: 700px) {
+  :root {
+    --u: calc(100vw / 375);
+    --lw: calc(var(--u) * 1.2);
+    --radius: calc(var(--u) * 16);
+  }
+
+  .page::before,
+  .page::after { width: calc(var(--u) * 8); }
+  .page::before { left: calc(var(--u) * 10); }
+  .page::after  { left: calc(var(--u) * 357); }
+
+  .rule { height: calc(var(--u) * 10); margin-top: calc(var(--u) * 16); }
+  .rule--team { margin-top: calc(var(--u) * 24); }
+  .rule--works,
+  .rule--member { margin-top: calc(var(--u) * 28); }
+  .page__end { height: calc(var(--u) * 20); }
+
+  .hero { height: 100vh; height: 100svh; }
+  .hero__logo {
+    left: 50%;
+    top: 50%;
+    width: calc(var(--u) * 84);
+    margin: calc(var(--u) * -49) 0 0 calc(var(--u) * -42);
+  }
+  .hero__side {
+    left: 0;
+    right: 0;
+    font-size: calc(var(--u) * 13);
+    text-align: center;
+  }
+  .hero__side--left  { left: 0; top: calc(50% - var(--u) * 100); }
+  .hero__side--right { left: 0; top: calc(50% + var(--u) * 80); }
+  .team {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--u) * 16) calc(var(--u) * 12);
+    width: auto;
+    margin: 0 calc(var(--u) * 30);
+    padding-top: calc(var(--u) * 20);
+  }
+  .teamCard__name { font-size: calc(var(--u) * 17); }
+  .teamCard__role { margin-top: calc(var(--u) * 10); font-size: calc(var(--u) * 12.5); }
+
+  .works { padding-top: calc(var(--u) * 26); }
+  .works__head {
+    flex-direction: column;
+    gap: calc(var(--u) * 12);
+    height: auto;
+    margin: 0 calc(var(--u) * 30);
+  }
+  .works__title img { width: calc(var(--u) * 230); }
+  .works__brands {
+    width: auto;
+    margin: 0;
+    font-size: calc(var(--u) * 11.5);
+    text-align: left;
+  }
+
+  .gallery {
+    gap: calc(var(--u) * 12);
+    width: auto;
+    margin: calc(var(--u) * 24) calc(var(--u) * 30) 0;
+  }
+  .gallery__row--pair {
+    grid-template-columns: 1fr;
+    row-gap: calc(var(--u) * 12);
+  }
+  .gallery__stack { gap: calc(var(--u) * 12); }
+  .gallery__wide--short { margin-bottom: 0; }
+
+  .member { width: auto; margin: 0 calc(var(--u) * 30); }
+  .member__head { gap: calc(var(--u) * 14); padding-top: calc(var(--u) * 24); }
+  .member__avatar { width: calc(var(--u) * 96); }
+  .member__title { line-height: 1.25; margin-bottom: calc(var(--u) * 4); }
+  .member__name { gap: calc(var(--u) * 6); font-size: calc(var(--u) * 22); }
+  .member__badge { width: calc(var(--u) * 18); height: calc(var(--u) * 21); }
+  .member__role { font-size: calc(var(--u) * 14); }
+  .member__main { margin-top: calc(var(--u) * 20); }
+  .member__main--pop { margin-top: calc(var(--u) * 10); }
+  .member__tiles {
+    grid-template-columns: 1fr 1fr;
+    gap: calc(var(--u) * 12);
+    margin-top: calc(var(--u) * 12);
+  }
+  .member__main--pop + .member__tiles { margin-top: calc(var(--u) * 6); }
+}
